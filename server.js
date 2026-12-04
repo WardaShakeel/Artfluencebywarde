@@ -33,6 +33,7 @@ const send = (buf) => new Promise((ok, no) => cloudinary.uploader.upload_stream(
 
 const app = express();
 app.set('trust proxy', 1);
+app.use((req, res, next) => { const r = res.redirect.bind(res); res.redirect = (u) => r(303, u); next(); });
 app.use(express.urlencoded({ extended: false }));
 app.use(session({
   name: 'af', keys: [SECRET], httpOnly: true, sameSite: 'strict',
