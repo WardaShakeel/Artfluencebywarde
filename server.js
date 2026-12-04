@@ -8,7 +8,7 @@ const cloudinary = require('cloudinary').v2; // reads CLOUDINARY_URL automatical
 const ADMIN_USER = process.env.ADMIN_USER || 'artist';
 const ADMIN_HASH = bcrypt.hashSync(process.env.ADMIN_PASS || 'change-me-now', 10);
 const SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
-const SITE = 'Artfluence';
+const SITE = 'ArtfluencebyWarda';
 const TAG = 'artfluence';
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
