@@ -94,7 +94,7 @@ app.get('/login', (req, res) => res.send(page('Login', `<form class="box" method
 <p class="err">${req.query.e ? 'Wrong username or password' : ''}</p><button class="p">Login</button></form>`, false)));
 app.post('/login', sameOrigin, (req, res) => {
   const ip = req.ip, f = fails[ip] || { n: 0, t: 0 };
-  if (f.n >= 5 && Date.now() - f.t < 15 * 60 * 1000) return res.status(429).send('Too many attempts. Try again in 15 minutes.');
+  if (f.n >= 30 && Date.now() - f.t < 15 * 60 * 1000) return res.status(429).send('Too many attempts. Try again in 15 minutes.');
   const ok = req.body.u === ADMIN_USER && bcrypt.compareSync(req.body.p || '', ADMIN_HASH);
   if (!ok) { fails[ip] = { n: f.n + 1, t: Date.now() }; return res.redirect('/login?e=1'); }
   delete fails[ip];
